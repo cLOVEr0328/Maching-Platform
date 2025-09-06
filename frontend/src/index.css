@@ -1,0 +1,378 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* Custom Toast Animations */
+@keyframes toastSlideIn {
+  0% {
+    transform: translateX(100%) scale(0.8);
+    opacity: 0;
+  }
+
+  50% {
+    transform: translateX(-10px) scale(1.05);
+    opacity: 0.8;
+  }
+
+  100% {
+    transform: translateX(0) scale(1);
+    opacity: 1;
+  }
+}
+
+@keyframes toastSlideOut {
+  0% {
+    transform: translateX(0) scale(1);
+    opacity: 1;
+  }
+
+  100% {
+    transform: translateX(100%) scale(0.8);
+    opacity: 0;
+  }
+}
+
+@keyframes toastBounce {
+  0%,
+  20%,
+  53%,
+  80%,
+  100% {
+    transform: translate3d(0, 0, 0);
+  }
+
+  40%,
+  43% {
+    transform: translate3d(0, -8px, 0);
+  }
+
+  70% {
+    transform: translate3d(0, -4px, 0);
+  }
+
+  90% {
+    transform: translate3d(0, -2px, 0);
+  }
+}
+
+@keyframes toastShake {
+  0%,
+  100% {
+    transform: translateX(0);
+  }
+
+  10%,
+  30%,
+  50%,
+  70%,
+  90% {
+    transform: translateX(-2px);
+  }
+
+  20%,
+  40%,
+  60%,
+  80% {
+    transform: translateX(2px);
+  }
+}
+
+/* Simple Color Fade Animation */
+@keyframes colorFade {
+  0% {
+    filter: brightness(1) saturate(1);
+  }
+  50% {
+    filter: brightness(0.7) saturate(0.8);
+  }
+  100% {
+    filter: brightness(1) saturate(1);
+  }
+}
+
+@keyframes textColorFade {
+  0% {
+    color: inherit;
+    opacity: 1;
+  }
+  50% {
+    color: rgba(255, 255, 255, 0.5);
+    opacity: 0.6;
+  }
+  100% {
+    color: inherit;
+    opacity: 1;
+  }
+}
+
+@keyframes backgroundFade {
+  0% {
+    background-color: rgba(0, 0, 0, 0.3);
+  }
+  50% {
+    background-color: rgba(0, 0, 0, 0.1);
+  }
+  100% {
+    background-color: rgba(0, 0, 0, 0.3);
+  }
+}
+
+.color-fade {
+  animation: colorFade 1.5s ease-in-out;
+}
+
+.text-fade {
+  animation: textColorFade 1.5s ease-in-out;
+}
+
+.background-fade {
+  animation: backgroundFade 1.5s ease-in-out;
+}
+
+/* Title Recognition Animations */
+@keyframes titleGlow {
+  0%, 100% {
+    text-shadow: 0 0 20px rgba(34, 197, 94, 0.5), 0 0 40px rgba(59, 130, 246, 0.3);
+  }
+  50% {
+    text-shadow: 0 0 30px rgba(34, 197, 94, 0.8), 0 0 60px rgba(59, 130, 246, 0.5), 0 0 80px rgba(34, 197, 94, 0.3);
+  }
+}
+
+@keyframes titleFloat {
+  0%, 100% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(-5px);
+  }
+}
+
+@keyframes gradientShift {
+  0%, 100% {
+    background-position: 0% 50%;
+  }
+  50% {
+    background-position: 100% 50%;
+  }
+}
+
+@keyframes welcomeFadeIn {
+  0% {
+    opacity: 0;
+    transform: translateY(30px) scale(0.95);
+  }
+  100% {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+@keyframes decorativePulse {
+  0%, 100% {
+    transform: scaleX(1);
+    opacity: 0.8;
+  }
+  50% {
+    transform: scaleX(1.1);
+    opacity: 1;
+  }
+}
+
+.title-glow {
+  animation: titleGlow 3s ease-in-out infinite;
+}
+
+.title-float {
+  animation: titleFloat 4s ease-in-out infinite;
+}
+
+.gradient-shift {
+  background-size: 200% 200%;
+  animation: gradientShift 4s ease-in-out infinite;
+}
+
+.welcome-fade-in {
+  animation: welcomeFadeIn 1.5s ease-out forwards;
+}
+
+.decorative-pulse {
+  animation: decorativePulse 2s ease-in-out infinite;
+}
+
+/* Logout Status Animations */
+@keyframes logoutProcessing {
+  0% {
+    transform: scale(1) rotate(0deg);
+    background-color: rgba(255, 255, 255, 0.1);
+  }
+  50% {
+    transform: scale(1.1) rotate(6deg);
+    background-color: rgba(249, 115, 22, 0.3);
+  }
+  100% {
+    transform: scale(1.1) rotate(12deg);
+    background-color: rgba(249, 115, 22, 0.3);
+  }
+}
+
+@keyframes logoutSuccess {
+  0% {
+    transform: scale(1.1) rotate(12deg);
+    background-color: rgba(249, 115, 22, 0.3);
+  }
+  50% {
+    transform: scale(1.25) rotate(0deg);
+    background-color: rgba(34, 197, 94, 0.3);
+  }
+  100% {
+    transform: scale(1.25) rotate(0deg);
+    background-color: rgba(34, 197, 94, 0.3);
+  }
+}
+
+@keyframes statusPulse {
+  0%, 100% {
+    opacity: 1;
+    transform: scale(1);
+  }
+  50% {
+    opacity: 0.8;
+    transform: scale(1.05);
+  }
+}
+
+.logout-processing {
+  animation: logoutProcessing 0.5s ease-in-out forwards;
+}
+
+.logout-success {
+  animation: logoutSuccess 0.8s ease-in-out forwards;
+}
+
+.status-pulse {
+  animation: statusPulse 1s ease-in-out infinite;
+}
+
+/* Logout Icon Animations */
+@keyframes logoutPulse {
+  0%, 100% {
+    transform: scale(1);
+  }
+  50% {
+    transform: scale(1.05);
+  }
+}
+
+@keyframes logoutShake {
+  0%, 100% {
+    transform: translateX(0) rotate(0deg);
+  }
+  25% {
+    transform: translateX(-2px) rotate(-2deg);
+  }
+  75% {
+    transform: translateX(2px) rotate(2deg);
+  }
+}
+
+@keyframes logoutGlow {
+  0%, 100% {
+    box-shadow: 0 0 5px rgba(239, 68, 68, 0.3);
+  }
+  50% {
+    box-shadow: 0 0 20px rgba(239, 68, 68, 0.6), 0 0 30px rgba(239, 68, 68, 0.4);
+  }
+}
+
+.logout-hover {
+  animation: logoutPulse 2s ease-in-out infinite;
+}
+
+.logout-hover:hover {
+  animation: logoutShake 0.5s ease-in-out;
+}
+
+.logout-glow {
+  animation: logoutGlow 2s ease-in-out infinite;
+}
+
+/* Page Transition Animations */
+@keyframes pageSlideIn {
+  0% {
+    transform: translateX(100%) scale(0.95);
+    opacity: 0;
+  }
+  100% {
+    transform: translateX(0) scale(1);
+    opacity: 1;
+  }
+}
+
+@keyframes pageSlideOut {
+  0% {
+    transform: translateX(0) scale(1);
+    opacity: 1;
+  }
+  100% {
+    transform: translateX(-100%) scale(0.95);
+    opacity: 0;
+  }
+}
+
+.toast-slide-in {
+  animation: toastSlideIn 0.5s cubic-bezier(0.68, -0.55, 0.265, 1.55);
+}
+
+.toast-slide-out {
+  animation: toastSlideOut 0.3s ease-in-out;
+}
+
+.toast-bounce {
+  animation: toastBounce 0.6s ease-in-out;
+}
+
+.toast-shake {
+  animation: toastShake 0.5s ease-in-out;
+}
+
+.page-slide-in {
+  animation: pageSlideIn 0.6s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.page-slide-out {
+  animation: pageSlideOut 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+/* Toast container with stacking */
+.toast-container {
+  position: fixed;
+  top: 1rem;
+  right: 1rem;
+  z-index: 50;
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+  pointer-events: none;
+}
+
+.toast-container>* {
+  pointer-events: auto;
+}
+
+/* Simple Background Fade Animation */
+@keyframes backgroundOpacityFade {
+  0% {
+    background-color: rgba(0, 0, 0, 0.3);
+  }
+  50% {
+    background-color: rgba(0, 0, 0, 0.6);
+  }
+  100% {
+    background-color: rgba(0, 0, 0, 0.3);
+  }
+}
+
+.background-opacity-fade {
+  animation: backgroundOpacityFade 1.5s ease-in-out;
+}
